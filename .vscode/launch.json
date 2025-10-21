@@ -12,6 +12,11 @@
 			"args": ["--extensionDevelopmentPath=${workspaceFolder}", "--disable-workspace-trust", "${workspaceFolder}"],
 			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
 			"preLaunchTask": "${defaultBuildTask}",
+			"sourceMaps": true,
+			"resolveSourceMapLocations": ["${workspaceFolder}/**", "!**/node_modules/**"],
+			"smartStep": true,
+			"skipFiles": ["<node_internals>/**"],
+			"trace": true,
 			"env": {
 				"IS_DEV": "true",
 				"DEV_WORKSPACE_FOLDER": "${workspaceFolder}"
@@ -34,6 +39,11 @@
 			"preLaunchTask": "clean-sandbox",
 			"internalConsoleOptions": "openOnSessionStart",
 			"postDebugTask": "stop",
+			"sourceMaps": true,
+			"resolveSourceMapLocations": ["${workspaceFolder}/**", "!**/node_modules/**"],
+			"smartStep": true,
+			"skipFiles": ["<node_internals>/**"],
+			"trace": true,
 			"env": {
 				"IS_DEV": "true",
 				"DEV_WORKSPACE_FOLDER": "${workspaceFolder}"
@@ -55,6 +65,20 @@
 				"NODE_PATH": "${workspaceFolder}/dist-standalone/node_modules"
 			},
 			"program": "standalone.js"
+		},
+		{
+			"name": "Debug Webview (Chrome)",
+			"type": "chrome",
+			"request": "attach",
+			"port": 9222,
+			"webRoot": "${workspaceFolder}/webview-ui/src",
+			"sourceMaps": true,
+			"sourceMapPathOverrides": {
+				"webpack:///./src/*": "${workspaceFolder}/webview-ui/src/*",
+				"webpack:///./*": "${workspaceFolder}/webview-ui/*",
+				"webpack:///src/*": "${workspaceFolder}/webview-ui/src/*",
+				"webpack:///*": "*"
+			}
 		}
 	]
 }

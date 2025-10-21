@@ -441,6 +441,7 @@ const ChatView = ({ isHidden, showAnnouncement, hideAnnouncement, showHistoryVie
 	const handleSendMessage = useCallback(
 		async (text: string, images: string[]) => {
 			let messageToSend = text.trim()
+			debugger
 			const hasContent = messageToSend || images.length > 0
 
 			// Prepend the active quote if it exists

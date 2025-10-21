@@ -123,7 +123,7 @@ const copyWasmFiles = {
 const baseConfig = {
 	bundle: true,
 	minify: production,
-	sourcemap: !production,
+	sourcemap: !production ? true : false,
 	logLevel: "silent",
 	define: {
 		"process.env.IS_DEV": JSON.stringify(!production),
@@ -136,7 +136,7 @@ const baseConfig = {
 		esbuildProblemMatcherPlugin,
 	],
 	format: "cjs",
-	sourcesContent: false,
+	sourcesContent: !production ? true : false,
 	platform: "node",
 }
 
